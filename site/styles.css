@@ -971,3 +971,50 @@ header .nav-menu a { white-space: nowrap; }
     }
     footer { padding-bottom: 90px; }
 }
+
+
+/* ===== Round 2: headings, photo strip ===== */
+:root { --heading-font: 'Fraunces', Georgia, 'Times New Roman', serif; }
+h1, h2, h3, h4, .logo h1 {
+    font-family: var(--heading-font);
+    font-weight: 700;
+    letter-spacing: -0.2px;
+}
+.hero-banner h2 { font-weight: 700; letter-spacing: -0.5px; }
+.class-card h3 { font-size: 1.45rem; }
+
+.photo-strip {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    background: var(--white);
+}
+.photo-strip a { display: block; overflow: hidden; }
+.photo-strip img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+.photo-strip a:hover img { transform: scale(1.04); }
+.photo-strip-cta {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    background: rgba(255, 255, 255, 0.95);
+    color: var(--primary-color);
+    font-weight: 700;
+    text-decoration: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 999px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+}
+@media (max-width: 768px) {
+    .photo-strip { grid-template-columns: repeat(2, 1fr); }
+    .photo-strip img { height: 200px; }
+    .photo-strip-cta { left: 50%; right: auto; transform: translateX(-50%); bottom: 12px; white-space: nowrap; }
+}
+/* Bio page: clear the fixed header */
+.bio { padding-top: 140px; }
