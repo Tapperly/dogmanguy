@@ -92,3 +92,35 @@ document.querySelectorAll('.class-card, .program-card, .bio-section').forEach(ca
 
 // Keep footer copyright year current
 document.querySelectorAll('.year').forEach(el => { el.textContent = new Date().getFullYear(); });
+
+
+// ===== Design preview: schedule helpers =====
+(() => {
+    const MONTHS = {Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    document.querySelectorAll('.session-dates').forEach(block => {
+        const year = parseInt((block.querySelector('h4')?.textContent.match(/\d{4}/) || [])[0], 10);
+        if (!year) return;
+        let marked = false;
+        block.querySelectorAll('li').forEach(li => {
+            const m = li.textContent.match(/([A-Z][a-z]{2})\s*(\d+)\s*[–-]\s*([A-Z][a-z]{2})\s*(\d+)/);
+            if (!m) return;
+            const start = new Date(year, MONTHS[m[1]], +m[2]);
+            const end = new Date(year, MONTHS[m[3]], +m[4]);
+            if (end < today) { li.classList.add('past'); return; }
+            if (!marked) {
+                li.classList.add('next');
+                li.dataset.label = start <= today ? 'Running now' : 'Next';
+                marked = true;
+            }
+        });
+    });
+    const chips = document.querySelectorAll('.town-filter .chip');
+    chips.forEach(chip => chip.addEventListener('click', () => {
+        chips.forEach(c => c.classList.toggle('active', c === chip));
+        const f = chip.dataset.filter;
+        document.querySelectorAll('.class-card[data-town]').forEach(card => {
+            card.classList.toggle('hidden', f !== 'all' && card.dataset.town !== f);
+        });
+    }));
+})();

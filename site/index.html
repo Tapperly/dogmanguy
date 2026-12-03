@@ -25,6 +25,7 @@
                     <li><a href="gallery.html">Gallery</a></li>
                     <li><a href="bio.html">My Bio</a></li>
                     <li><a href="#contact">Contact Me</a></li>
+                    <li class="nav-cta"><a href="tel:775-265-4530">Call 775.265.4530</a></li>
                 </ul>
                 <div class="hamburger">
                     <span></span>
@@ -36,26 +37,38 @@
     </header>
 
     <main>
-        <!-- Home/Welcome Section -->
-        <section id="home" class="hero">
-            <div class="hero-wrapper">
-                <div class="hero-image">
-                    <img src="images/guy-with-dog.jpg" alt="Guy Yeaman with dog">
-                </div>
-                <div class="hero-text">
-                    <h2>Welcome To My Site!</h2>
-                    <p>My name is Guy Yeaman, but my friends call me the Dog Man.</p>
-                    <p>I have been working with all kinds of dogs professionally for over 50 years. In my classes I teach many different things; obedience (basic and advanced), security and guide dogs, and canine good citizen to name but a few.</p>
-                    <p>I work through our local municipal recreation departments in the Reno, Tahoe, Carson City and Gardnerville/Minden areas to provide group classes. I also offer private one-on-one lessons, as well as custom designed programs where dogs (and their owners!) are specially trained to meet individual specific needs.</p>
-                    <p>You will find information on all of these services and programs on this site. Use the menu at the top to go explore.</p>
+        <!-- Hero -->
+        <section id="home" class="hero-banner">
+            <div class="hero-banner-inner container">
+                <p class="eyebrow">Guy &ldquo;Dog Man&rdquo; Yeaman &middot; 50+ years training dogs</p>
+                <h2>Dog training in Reno, Tahoe, Carson City &amp; Gardnerville</h2>
+                <p class="hero-sub">Six-week group obedience classes year round, plus private lessons and in-board training tailored to your dog.</p>
+                <div class="hero-actions">
+                    <a href="#classes" class="btn btn-primary">See 2027 class dates</a>
+                    <a href="tel:775-265-4530" class="btn btn-ghost">Call Guy &middot; 775.265.4530</a>
                 </div>
             </div>
         </section>
 
-        <!-- Section Divider -->
-        <div class="section-divider" style="background-image: url('images/class-group-1.jpg');">
-            <div class="divider-overlay"></div>
-        </div>
+        <!-- Welcome -->
+        <section class="welcome">
+            <div class="welcome-wrapper container">
+                <div class="welcome-image">
+                    <img src="images/guy-with-dog.jpg" alt="Guy Yeaman with dog">
+                </div>
+                <div class="welcome-text">
+                    <h2>Hi, I&rsquo;m Guy</h2>
+                    <p>My name is Guy Yeaman, but my friends call me the Dog Man.</p>
+                    <p>I have been working with all kinds of dogs professionally for over 50 years. In my classes I teach many different things; obedience (basic and advanced), security and guide dogs, and canine good citizen to name but a few.</p>
+                    <p>I work through our local municipal recreation departments in the Reno, Tahoe, Carson City and Gardnerville/Minden areas to provide group classes. I also offer private one-on-one lessons, as well as custom designed programs where dogs (and their owners!) are specially trained to meet individual specific needs.</p>
+                    <ul class="welcome-facts">
+                        <li><strong>50+</strong><span>years with dogs</span></li>
+                        <li><strong>6</strong><span>towns, year round</span></li>
+                        <li><strong>6 wks</strong><span>per group course</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
 
         <!-- My Methods Section -->
         <section id="methods" class="methods">
@@ -104,73 +117,89 @@
                 <h2>Class Schedule</h2>
                 <p class="intro">I hold regular group classes year round in Reno, Sparks, Carson City, Gardnerville, South Lake Tahoe and Incline Village, where you and your dog can work on basic obedience and solving individual problems.</p>
 
+                <div class="town-filter" role="group" aria-label="Filter classes by town">
+                    <button class="chip active" data-filter="all">All towns</button>
+                    <button class="chip" data-filter="reno">Reno</button>
+                    <button class="chip" data-filter="sparks">Sparks</button>
+                    <button class="chip" data-filter="carson">Carson City</button>
+                    <button class="chip" data-filter="gardnerville">Gardnerville</button>
+                    <button class="chip" data-filter="tahoe">Lake Tahoe</button>
+                </div>
+
                 <div class="schedule-grid">
                     <!-- Monday Sparks -->
-                    <div class="class-card">
-                        <h3>Monday (Sparks)</h3>
+                    <div class="class-card" data-town="sparks">
+                        <p class="class-day">Monday</p>
+                        <h3>Sparks</h3>
                         <p><strong>Location:</strong> Sparks Recreation Department, 98 Richards Way, Sparks NV</p>
                         <p><strong>Time:</strong> 7:00 – 8:00 PM</p>
                         <p><strong>Cost:</strong> $120 for 6 week course for local residents, $142 for non-residents (effective July 1, 2026)</p>
                         <p><strong>Sign up:</strong> In advance with Sparks Recreation (775-353-2376)</p>
                         <div class="session-dates">
-                            <h4>2027 Session Dates</h4>
+                            <h4>2027 sessions <span class="dates-key">6 weeks each</span></h4>
                             <ul>
-                                <li>Jan.4 – Feb.8</li>
-                                <li>Feb.15 – Mar.22</li>
-                                <li>Apr.19 – May.24</li>
-                                <li>May.31 – Jul.5</li>
-                                <li>Jul.12 – Aug.16</li>
-                                <li>Sep.13 – Oct.18</li>
-                                <li>Oct.25 – Nov.29</li>
+                                <li>Jan 4 – Feb 8</li>
+                                <li>Feb 15 – Mar 22</li>
+                                <li>Apr 19 – May 24</li>
+                                <li>May 31 – Jul 5</li>
+                                <li>Jul 12 – Aug 16</li>
+                                <li>Sep 13 – Oct 18</li>
+                                <li>Oct 25 – Nov 29</li>
                             </ul>
                         </div>
+                        <a class="btn btn-signup" href="tel:775-353-2376">Call Sparks Rec to sign up</a>
                     </div>
 
                     <!-- Tuesday Carson City -->
-                    <div class="class-card">
-                        <h3>Tuesday (Carson City)</h3>
+                    <div class="class-card" data-town="carson">
+                        <p class="class-day">Tuesday</p>
+                        <h3>Carson City</h3>
                         <p><strong>Location:</strong> Fuji Park, 701 Old Clear Creek Road, Carson City, NV</p>
                         <p><strong>Time:</strong> 6:30 – 7:30 PM</p>
                         <p><strong>Cost:</strong> $100 for 6 week course</p>
                         <p><strong>Sign up:</strong> In advance in person at the Aquatic Center or online at <a href="http://www.carson.org/ccpr" target="_blank">www.carson.org/ccpr</a></p>
                         <div class="session-dates">
-                            <h4>2027 Session Dates</h4>
+                            <h4>2027 sessions <span class="dates-key">6 weeks each</span></h4>
                             <ul>
-                                <li>Jan.5 – Feb.9</li>
-                                <li>Feb.16 – Mar.23</li>
-                                <li>Apr.20 – May.25</li>
-                                <li>Jun.1 – Jul.6</li>
-                                <li>Jul.13 – Aug.17</li>
-                                <li>Sep.14 – Oct.19</li>
-                                <li>Oct.26 – Nov.30</li>
+                                <li>Jan 5 – Feb 9</li>
+                                <li>Feb 16 – Mar 23</li>
+                                <li>Apr 20 – May 25</li>
+                                <li>Jun 1 – Jul 6</li>
+                                <li>Jul 13 – Aug 17</li>
+                                <li>Sep 14 – Oct 19</li>
+                                <li>Oct 26 – Nov 30</li>
                             </ul>
                         </div>
+                        <a class="btn btn-signup" href="http://www.carson.org/ccpr" target="_blank" rel="noopener">Sign up online (Carson City)</a>
                     </div>
 
                     <!-- Wednesday Gardnerville -->
-                    <div class="class-card">
-                        <h3>Wednesday (Gardnerville)</h3>
+                    <div class="class-card" data-town="gardnerville">
+                        <p class="class-day">Wednesday</p>
+                        <h3>Gardnerville</h3>
                         <p><strong>Location:</strong> Douglas County Fairgrounds or Recreation Center. Verify location at time of registration.</p>
                         <p><strong>Time:</strong> 7:00 – 8:00 PM</p>
                         <p><strong>Cost:</strong> $100 for 6 week course</p>
                         <p><strong>Sign up:</strong> In advance with Douglas County Recreation (775-782-9828)</p>
                         <div class="session-dates">
-                            <h4>2027 Session Dates</h4>
+                            <h4>2027 sessions <span class="dates-key">6 weeks each</span></h4>
                             <ul>
-                                <li>Jan.6 – Feb.10</li>
-                                <li>Feb.17 – Mar.24</li>
-                                <li>Apr.21 – May.26</li>
-                                <li>Jun.2 – Jul.7</li>
-                                <li>Jul.14 – Aug.18</li>
-                                <li>Sep.15 – Oct.20</li>
-                                <li>Oct.27 – Dec.1</li>
+                                <li>Jan 6 – Feb 10</li>
+                                <li>Feb 17 – Mar 24</li>
+                                <li>Apr 21 – May 26</li>
+                                <li>Jun 2 – Jul 7</li>
+                                <li>Jul 14 – Aug 18</li>
+                                <li>Sep 15 – Oct 20</li>
+                                <li>Oct 27 – Dec 1</li>
                             </ul>
                         </div>
+                        <a class="btn btn-signup" href="tel:775-782-9828">Call Douglas County Rec</a>
                     </div>
 
                     <!-- Thursday Incline Village -->
-                    <div class="class-card">
-                        <h3>Thursday (South Lake, Incline Village)</h3>
+                    <div class="class-card" data-town="tahoe">
+                        <p class="class-day">Thursday</p>
+                        <h3>Incline Village &amp; Stateline</h3>
                         <p><strong>Location:</strong> Pet Station, 910 Tahoe Blvd, Incline Village, NV</p>
                         <p><strong>Time:</strong> 3:00 – 4:00 PM</p>
                         <p><strong>Cost:</strong> $100 for 6 week course</p>
@@ -180,39 +209,43 @@
                         <p><strong>Cost:</strong> $100 for 6 week course</p>
                         <p><strong>Sign up:</strong> In advance with Douglas County Recreation (775-586-7271)</p>
                         <div class="session-dates">
-                            <h4>2027 Session Dates</h4>
+                            <h4>2027 sessions <span class="dates-key">6 weeks each</span></h4>
                             <ul>
-                                <li>Jan.7 – Feb.11</li>
-                                <li>Feb.18 – Mar.25</li>
-                                <li>Apr.22 – May.27</li>
-                                <li>Jun.3 – Jul.8</li>
-                                <li>Jul.15 – Aug.19</li>
-                                <li>Sep.16 – Oct.21</li>
-                                <li>Oct.28 – Dec.2</li>
+                                <li>Jan 7 – Feb 11</li>
+                                <li>Feb 18 – Mar 25</li>
+                                <li>Apr 22 – May 27</li>
+                                <li>Jun 3 – Jul 8</li>
+                                <li>Jul 15 – Aug 19</li>
+                                <li>Sep 16 – Oct 21</li>
+                                <li>Oct 28 – Dec 2</li>
                             </ul>
                         </div>
+                        <a class="btn btn-signup" href="tel:775-586-7271">Call Douglas County Rec (Stateline)</a>
                     </div>
 
                     <!-- Friday South Lake -->
-                    <div class="class-card">
-                        <h3>Friday (South Lake)</h3>
+                    <div class="class-card" data-town="tahoe">
+                        <p class="class-day">Friday</p>
+                        <h3>South Lake</h3>
                         <p><strong>Location:</strong> Pet Station, 2205 Lake Tahoe Blvd. South Lake Tahoe, Ca. 96150</p>
                         <p><strong>Time:</strong> 6:00 – 7:00 PM</p>
                         <p><strong>Cost:</strong> $100 for 6 week course</p>
                         <p><strong>Sign up:</strong> At the first class 5:30 – 6:00 PM at Pet Station</p>
                         <div class="session-dates">
-                            <h4>2027 Session Dates</h4>
+                            <h4>2027 sessions <span class="dates-key">6 weeks each</span></h4>
                             <ul>
-                                <li>Jun.4 – Jul.9</li>
-                                <li>Jul.16 – Aug.20</li>
-                                <li>Sep.17 – Oct.22</li>
+                                <li>Jun 4 – Jul 9</li>
+                                <li>Jul 16 – Aug 20</li>
+                                <li>Sep 17 – Oct 22</li>
                             </ul>
                         </div>
+                        <a class="btn btn-signup" href="tel:775-265-4530">Questions? Call Guy</a>
                     </div>
 
                     <!-- Saturday Reno -->
-                    <div class="class-card">
-                        <h3>Saturday (Reno)</h3>
+                    <div class="class-card" data-town="reno">
+                        <p class="class-day">Saturday</p>
+                        <h3>Reno</h3>
                         <p><strong>Location:</strong> Comstock Park, 1650 Carat, Reno, NV</p>
                         <p><strong>Time:</strong> 10:00 – 11:00 AM</p>
                         <p><strong>Cost:</strong> $100 for 6 week course</p>
@@ -222,17 +255,18 @@
                         <p><strong>Cost:</strong> $100 for 6 week course</p>
                         <p><strong>Sign up:</strong> In advance with Reno Recreation (775-334-2262)</p>
                         <div class="session-dates">
-                            <h4>2027 Session Dates</h4>
+                            <h4>2027 sessions <span class="dates-key">6 weeks each</span></h4>
                             <ul>
-                                <li>Jan.9 – Feb.13</li>
-                                <li>Feb.20 – Mar.27</li>
-                                <li>Apr.24 – May.29</li>
-                                <li>Jun.5 – Jul.10</li>
-                                <li>Jul.17 – Aug.21</li>
-                                <li>Sep.18 – Oct.23</li>
-                                <li>Oct.30 – Dec.4</li>
+                                <li>Jan 9 – Feb 13</li>
+                                <li>Feb 20 – Mar 27</li>
+                                <li>Apr 24 – May 29</li>
+                                <li>Jun 5 – Jul 10</li>
+                                <li>Jul 17 – Aug 21</li>
+                                <li>Sep 18 – Oct 23</li>
+                                <li>Oct 30 – Dec 4</li>
                             </ul>
                         </div>
+                        <a class="btn btn-signup" href="tel:775-334-2262">Call Reno Rec to sign up</a>
                     </div>
                 </div>
             </div>
@@ -264,6 +298,8 @@
             <p>Thank you for visiting.</p>
         </div>
     </footer>
+
+    <a href="tel:775-265-4530" class="call-bar">&#128222; Call Guy &middot; 775.265.4530</a>
 
     <script src="script.js"></script>
 </body>
