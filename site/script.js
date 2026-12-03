@@ -134,6 +134,20 @@ document.querySelectorAll('.year').forEach(el => { el.textContent = new Date().g
     layer.setAttribute('aria-hidden', 'true');
     document.body.appendChild(layer);
     const dog = document.querySelector('.trail-dog');
+    let dogAnim = null;
+    const dogEl = dog && dog.querySelector('.dog-anim');
+    if (dogEl && window.lottie) {
+        const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        dogAnim = lottie.loadAnimation({
+            container: dogEl, renderer: 'svg', loop: !still, autoplay: false,
+            path: 'animations/dog.json'
+        });
+        // Crop the 400x400 artboard to just the dog so it can be shown larger
+        dogAnim.addEventListener('DOMLoaded', () => {
+            const svg = dogEl.querySelector('svg');
+            if (svg) svg.setAttribute('viewBox', '112 122 176 156');
+        });
+    }
     let paws = [];
     let finale = null;   // y position that triggers the walk-in to the dog
 
@@ -223,7 +237,11 @@ document.querySelectorAll('.year').forEach(el => { el.textContent = new Date().g
             walking = true;
             const walkers = paws.filter(p => p.walkIn);
             walkers.forEach(p => setTimeout(() => p.el.classList.add('on'), p.walkIn * 140));
-            setTimeout(() => dog && dog.classList.add('arrived'), walkers.length * 140 + 200);
+            setTimeout(() => {
+                if (!dog) return;
+                dog.classList.add('arrived');
+                if (dogAnim) dogAnim.play();
+            }, walkers.length * 140 + 200);
         }
     }
     window.addEventListener('scroll', () => {
