@@ -1050,3 +1050,42 @@ h1, h2, h3, h4, .logo h1 {
 @media (prefers-reduced-motion: reduce) {
     .paw-print { transition: none; }
 }
+
+
+/* Trail-end dog */
+.trail-dog {
+    position: relative;
+    width: 84px;
+    height: 84px;
+    margin: -20px auto 0.75rem;
+    opacity: 0;
+    transform: translateY(14px) scale(0.6);
+    transition: opacity 0.4s ease, transform 0.5s cubic-bezier(.34,1.56,.64,1);
+}
+.trail-dog svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.trail-dog.face-right svg { transform: scaleX(-1); }
+.trail-dog.arrived { opacity: 1; transform: none; }
+.dog-tail { transform-origin: 74px 74px; transform-box: view-box; }
+.trail-dog.arrived .dog-tail { animation: wag 0.35s ease-in-out 6 alternate; }
+@keyframes wag { from { transform: rotate(-14deg); } to { transform: rotate(16deg); } }
+.woof {
+    position: absolute;
+    top: -14px;
+    left: -50px;
+    background: var(--white);
+    color: var(--primary-color);
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    opacity: 0;
+    transform: scale(0.5);
+    transition: opacity 0.3s ease 0.5s, transform 0.3s cubic-bezier(.34,1.56,.64,1) 0.5s;
+}
+.trail-dog.face-right .woof { left: auto; right: -50px; }
+.trail-dog.arrived .woof { opacity: 1; transform: scale(1); }
+@media (prefers-reduced-motion: reduce) {
+    .trail-dog, .woof { transition: none; }
+    .trail-dog.arrived .dog-tail { animation: none; }
+}

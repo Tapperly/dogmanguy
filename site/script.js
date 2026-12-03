@@ -126,17 +126,33 @@ document.querySelectorAll('.year').forEach(el => { el.textContent = new Date().g
 })();
 
 
-// ===== Round 3: paw prints that "walk" down the page as you scroll =====
+// ===== Round 3: paw prints that "walk" down the page as you scroll,
+// ending at a little sitting dog in the Contact section =====
 (() => {
     const layer = document.createElement('div');
     layer.className = 'paw-trail';
     layer.setAttribute('aria-hidden', 'true');
     document.body.appendChild(layer);
+    const dog = document.querySelector('.trail-dog');
     let paws = [];
+    let finale = null;   // y position that triggers the walk-in to the dog
+
+    function addPaw(x, y, deg, extra) {
+        const p = document.createElement('span');
+        p.className = 'paw-print';
+        p.style.left = x + 'px';
+        p.style.top = y + 'px';
+        p.style.setProperty('--r', deg + 'deg');
+        layer.appendChild(p);
+        const paw = Object.assign({ el: p, y }, extra || {});
+        paws.push(paw);
+        return paw;
+    }
 
     function build() {
         layer.innerHTML = '';
         paws = [];
+        if (dog) dog.classList.remove('arrived');
         const docH = document.documentElement.scrollHeight;
         const w = document.documentElement.clientWidth;
         const mobile = w <= 768;
@@ -149,31 +165,65 @@ document.querySelectorAll('.year').forEach(el => { el.textContent = new Date().g
         const wander = Math.max(4, gutter / 2 - (mobile ? 6 : 14));
         const hero = document.querySelector('.hero-banner');
         const startY = hero ? hero.offsetTop + hero.offsetHeight + 40 : 160;
-        for (let y = startY, i = 0; y < docH - 60; y += step, i++) {
+
+        // Where the trail turns in towards the dog (its feet line)
+        let turnY = docH - 60, dogBox = null;
+        if (dog) {
+            const r = dog.getBoundingClientRect();
+            // Measure the dog's resting box (it starts shrunk + shifted for its pop-in)
+            const half = dog.offsetWidth / 2;
+            const cx = (r.left + r.right) / 2 + window.scrollX;
+            const cy = (r.top + r.bottom) / 2 - 14 + window.scrollY;
+            dogBox = { left: cx - half, right: cx + half, top: cy - half, bottom: cy + half };
+            turnY = dogBox.bottom - 10;
+        }
+
+        const edgeX = (centre, foot) => mobile ? w - centre - foot : centre + foot;
+        let y = startY, i = 0, lastCentre = gutter / 2;
+        for (; y < turnY; y += step, i++) {
             const t = y / 260;
             const centre = gutter / 2 + Math.sin(t) * wander;
-            const slope = Math.cos(t) * wander / 260 * step;   // sideways drift per step
+            const slope = Math.cos(t) * wander / 260 * step;
             const angle = Math.atan2(slope, step) * -180 / Math.PI;
             const foot = i % 2 ? stride : -stride;
-            const x = mobile ? w - centre - foot : centre + foot;
-            const p = document.createElement('span');
-            p.className = 'paw-print';
-            p.style.left = x + 'px';
-            p.style.top = y + 'px';
-            p.style.setProperty('--r', (180 + (mobile ? -angle : angle) + (i % 2 ? 8 : -8)) + 'deg');
-            layer.appendChild(p);
-            paws.push({ el: p, y });
+            addPaw(edgeX(centre, foot), y, 180 + (mobile ? -angle : angle) + (i % 2 ? 8 : -8));
+            lastCentre = centre;
+        }
+
+        if (dogBox) {
+            // Turn the corner and trot across to the dog
+            const fromX = edgeX(lastCentre, 0);
+            const toX = mobile ? dogBox.right + 14 : dogBox.left - 14;
+            const dir = toX > fromX ? 1 : -1;
+            const hStep = step * 0.85;
+            const n = Math.max(1, Math.floor(Math.abs(toX - fromX) / hStep));
+            finale = turnY;
+            for (let k = 1; k <= n; k++, i++) {
+                const x = fromX + dir * k * hStep;
+                const foot = i % 2 ? stride : -stride;
+                addPaw(x, turnY + foot, dir > 0 ? 90 : -90, { walkIn: k });
+            }
+            dog.classList.toggle('face-right', dir < 0);
+        } else {
+            finale = null;
         }
         reveal();
     }
 
-    let ticking = false;
+    let ticking = false, walking = false;
     function reveal() {
         ticking = false;
         const edge = window.scrollY + window.innerHeight * 0.8;
         for (const p of paws) {
+            if (p.walkIn) continue;
             if (p.y < edge) p.el.classList.add('on');
             else break;
+        }
+        if (finale !== null && finale < edge && !walking) {
+            walking = true;
+            const walkers = paws.filter(p => p.walkIn);
+            walkers.forEach(p => setTimeout(() => p.el.classList.add('on'), p.walkIn * 140));
+            setTimeout(() => dog && dog.classList.add('arrived'), walkers.length * 140 + 200);
         }
     }
     window.addEventListener('scroll', () => {
@@ -181,7 +231,10 @@ document.querySelectorAll('.year').forEach(el => { el.textContent = new Date().g
     }, { passive: true });
 
     let resizeTimer;
-    window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(build, 200); });
-    window.addEventListener('load', build);
+    window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => { walking = false; build(); }, 200);
+    });
+    window.addEventListener('load', () => { walking = false; build(); });
     build();
 })();
