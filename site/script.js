@@ -124,3 +124,64 @@ document.querySelectorAll('.year').forEach(el => { el.textContent = new Date().g
         });
     }));
 })();
+
+
+// ===== Round 3: paw prints that "walk" down the page as you scroll =====
+(() => {
+    const layer = document.createElement('div');
+    layer.className = 'paw-trail';
+    layer.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(layer);
+    let paws = [];
+
+    function build() {
+        layer.innerHTML = '';
+        paws = [];
+        const docH = document.documentElement.scrollHeight;
+        const w = document.documentElement.clientWidth;
+        const mobile = w <= 768;
+        layer.style.height = docH + 'px';
+        // Walk in the side gutter: left on desktop, right edge on phones
+        const container = document.querySelector('.container');
+        const gutter = mobile ? 18 : Math.max(36, container ? container.getBoundingClientRect().left + 20 : 60);
+        const step = mobile ? 46 : 62;          // distance between prints
+        const stride = mobile ? 5 : 9;           // left/right foot offset
+        const wander = Math.max(4, gutter / 2 - (mobile ? 6 : 14));
+        const hero = document.querySelector('.hero-banner');
+        const startY = hero ? hero.offsetTop + hero.offsetHeight + 40 : 160;
+        for (let y = startY, i = 0; y < docH - 60; y += step, i++) {
+            const t = y / 260;
+            const centre = gutter / 2 + Math.sin(t) * wander;
+            const slope = Math.cos(t) * wander / 260 * step;   // sideways drift per step
+            const angle = Math.atan2(slope, step) * -180 / Math.PI;
+            const foot = i % 2 ? stride : -stride;
+            const x = mobile ? w - centre - foot : centre + foot;
+            const p = document.createElement('span');
+            p.className = 'paw-print';
+            p.style.left = x + 'px';
+            p.style.top = y + 'px';
+            p.style.setProperty('--r', (180 + (mobile ? -angle : angle) + (i % 2 ? 8 : -8)) + 'deg');
+            layer.appendChild(p);
+            paws.push({ el: p, y });
+        }
+        reveal();
+    }
+
+    let ticking = false;
+    function reveal() {
+        ticking = false;
+        const edge = window.scrollY + window.innerHeight * 0.8;
+        for (const p of paws) {
+            if (p.y < edge) p.el.classList.add('on');
+            else break;
+        }
+    }
+    window.addEventListener('scroll', () => {
+        if (!ticking) { ticking = true; requestAnimationFrame(reveal); }
+    }, { passive: true });
+
+    let resizeTimer;
+    window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(build, 200); });
+    window.addEventListener('load', build);
+    build();
+})();
