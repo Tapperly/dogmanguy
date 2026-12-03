@@ -1,6 +1,6 @@
-# Guy Yeamon Dog Training Website
+# Guy Yeaman Dog Training Website
 
-Professional dog training website for Guy Yeamon, serving the Reno/Tahoe, Carson City, and Gardnerville areas of Nevada.
+Professional dog training website for Guy Yeaman, serving the Reno/Tahoe, Carson City, and Gardnerville areas of Nevada.
 
 ## Features
 
@@ -81,4 +81,4 @@ To deploy this website:
 
 ## License
 
-All rights reserved © 2025 Guy Yeamon Dog Training
+All rights reserved © 2026 Guy Yeaman Dog Training

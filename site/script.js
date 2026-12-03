@@ -89,3 +89,6 @@ document.querySelectorAll('.class-card, .program-card, .bio-section').forEach(ca
     card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
     observer.observe(card);
 });
+
+// Keep footer copyright year current
+document.querySelectorAll('.year').forEach(el => { el.textContent = new Date().getFullYear(); });
